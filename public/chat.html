@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <title>Secure Connect - Real-Time Chat</title>
+    <style>
+        body {
+            font-family: system-ui, sans-serif;
+            max-width: 600px;
+            margin: 40px auto;
+            background: #111;
+            color: #eee;
+        }
+        
+        input,
+        button {
+            padding: 8px 12px;
+            margin: 4px 0;
+            border-radius: 4px;
+            border: 1px solid #444;
+            background: #222;
+            color: #fff;
+        }
+        
+        button {
+            background: #2563eb;
+            border: none;
+            cursor: pointer;
+        }
+        
+        #messages {
+            list-style: none;
+            padding: 12px;
+            background: #1a1a1a;
+            height: 260px;
+            overflow-y: auto;
+            border-radius: 6px;
+        }
+        
+        #messages li {
+            padding: 6px 0;
+            border-bottom: 1px solid #2a2a2a;
+        }
+    </style>
+</head>
+
+<body>
+    <h2>Secure Connect — Socket.IO Room Chat</h2>
+    <div>
+        <input id="username" placeholder="Username (e.g. Aditi)" value="Aditi" />
+        <input id="room" placeholder="Room (e.g. general)" value="general" />
+        <button onclick="joinRoom()">Join Room</button>
+    </div>
+    <ul id="messages"></ul>
+    <div>
+        <input id="msgInput" placeholder="Type a message..." style="width: 75%;" />
+        <button onclick="sendMessage()">Send</button>
+    </div>
+
+    <script src="/socket.io/socket.io.js"></script>
+    <script>
+        const socket = io();
+        let currentRoom = 'general';
+        let currentUser = 'Aditi';
+
+        function joinRoom() {
+            currentUser = document.getElementById('username').value || 'Anonymous';
+            currentRoom = document.getElementById('room').value || 'general';
+            socket.emit('joinRoom', {
+                username: currentUser,
+                room: currentRoom
+            });
+        }
+
+        function sendMessage() {
+            const input = document.getElementById('msgInput');
+            if (!input.value.trim()) return;
+            socket.emit('chatMessage', {
+                room: currentRoom,
+                username: currentUser,
+                message: input.value.trim(),
+            });
+            input.value = '';
+        }
+
+        socket.on('message', (data) => {
+            const li = document.createElement('li');
+            li.textContent = `[${data.room}] ${data.username}: ${data.message}`;
+            document.getElementById('messages').appendChild(li);
+        });
+    </script>
+</body>
+
+</html>

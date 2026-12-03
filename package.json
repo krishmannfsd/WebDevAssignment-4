@@ -1,0 +1,20 @@
+{
+    "name": "lab4-secure-connect",
+    "version": "1.0.0",
+    "description": "Web Dev III Lab 4 - Secure Connect & Communication Platform",
+    "main": "server.js",
+    "scripts": {
+        "start": "node server.js"
+    },
+    "dependencies": {
+        "bcrypt": "^5.1.1",
+        "dotenv": "^16.6.1",
+        "express": "^4.22.3",
+        "jsonwebtoken": "^9.0.3",
+        "mongoose": "^8.24.12",
+        "socket.io": "^4.8.4"
+    },
+    "keywords": [],
+    "author": "",
+    "license": "ISC"
+}
